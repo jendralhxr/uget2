@@ -6,6 +6,7 @@ import sys
 import cmapy
 import ffmpegcv
 from packaging import version
+from scipy import stats
 
 COEF_FADE_IN  = 1.00
 COEF_FADE_OUT = 0.90
@@ -95,11 +96,28 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     contours, hierarchy = cv.findContours(cue_raw, cv.RETR_LIST, cv.CHAIN_APPROX_NONE)
     #contours, hierarchy = cv.findContours(cue, cv.RETR_LIST, cv.CHAIN_APPROX_NONE)
     
+    contour_sizes = []
+    
     render = current_col
-    # LOKA: atau pakai overlay yang lebih cantik
     for c in contours:
         cv.fillPoly(render, pts=c, color=(0,0,180)) # pumpkin orange
         cv.drawContours(render, c, -1, (0,0,180), thickness=2)
+        # contour size 
+        area = cv.contourArea(c)
+        if area>0:
+            contour_sizes.append(area)
+
+    if contour_sizes:
+        contour_avg_size = np.mean(contour_sizes)
+        contour_stdev= np.std(contour_sizes)
+        contour_total_area = np.sum(contour_sizes)
+        contour_min_size = np.min(contour_sizes)
+        contour_max_size = np.max(contour_sizes)
+        contour_median = np.median(contour_sizes)
+        contour_crop = stats.trim_mean(contour_sizes, proportiontocut=0.15)
+    else:
+        contour_avg_size, contour_stdev, contour_total_area, contour_min_size, contour_max_size \
+            = 0, 0, 0, 0, 0
 
     # moving-averaging the count over a second to smooth out the jitters
     tempcount[framenum%60]= len(contours)
@@ -139,21 +157,22 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     #     print(f'{framenum/60:.3f},{len(contours)},{np.min(heatmap)},{np.max(heatmap)},{cmx},{cmy},{hmx},{hmy},{int(framenum/60)},{np.average(tempcount)},{ret}')
     #     tempcount = np.zeros(60, dtype=np.uint)
     # else:
-    print(f'{framenum/60:.3f},{len(contours)},{np.min(heatmap):.2f},{np.max(heatmap):.2f},{cmx},{cmy},{hmx},{hmy},{ret:.0f}')
+    # print(f'{framenum/60:.3f},{len(contours)},{np.min(heatmap):.2f},{np.max(heatmap):.2f},{cmx},{cmy},{hmx},{hmy},{ret:.0f}')
+    print(f'{framenum/60:.3f},{len(contour_sizes)},{contour_avg_size:.2f},{contour_stdev:.2f},{contour_median:.2f},{contour_crop:.2f},{contour_total_area:.0f},{contour_min_size:.0f},{contour_max_size:.0f},{cmx},{cmy},{hmx},{hmy},{ret:.0f}')
     
     framenum= framenum+1
     
-    cv.imshow("ref", ref)
-    cv.imshow("cue", cue)
-    cv.imshow("deteksi", render)
-    cv.imshow("heatmap", heatmap_render)
+    #cv.imshow("ref", ref)
+    #cv.imshow("cue", cue)
+    #cv.imshow("deteksi", render)
     #cv.imshow("heatmap", heatmap_render)
-    key = cv.waitKey(1) & 0xff
+    #cv.imshow("heatmap", heatmap_render)
+    #key = cv.waitKey(1) & 0xff
     
-    vid_cue.write(render)
-    vid_heat.write(heatmap_render)
-    thre = cv.cvtColor(cue_raw, cv.COLOR_GRAY2BGR)
-    vid_thre.write(thre)
+    #vid_cue.write(render)
+    #vid_heat.write(heatmap_render)
+    #thre = cv.cvtColor(cue_raw, cv.COLOR_GRAY2BGR)
+    #vid_thre.write(thre)
     
     # print(framenum)
     if key==27:
