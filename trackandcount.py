@@ -162,18 +162,20 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     framenum= framenum+1
     
-    #cv.imshow("ref", ref)
-    #cv.imshow("cue", cue)
-    #cv.imshow("deteksi", render)
-    #cv.imshow("heatmap", heatmap_render)
-    #cv.imshow("heatmap", heatmap_render)
-    #key = cv.waitKey(1) & 0xff
+    # cv.imshow("ref", ref)
+    # cv.imshow("cue", cue)
+    # cv.imshow("deteksi", render)
+    # cv.imshow("heatmap", heatmap_render)
+    # key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
     #vid_heat.write(heatmap_render)
     #thre = cv.cvtColor(cue_raw, cv.COLOR_GRAY2BGR)
     #vid_thre.write(thre)
     
+    if framenum==1 or framenum%180==0:
+        cv.imwrite("ref"+str(framenum)+".png", ref)
+        
     # print(framenum)
     if key==27:
         quit()
@@ -181,6 +183,7 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
         print("save {}".format(framenum))
         cv.imwrite("cue"+str(framenum)+".png", cue)
         cv.imwrite("det"+str(framenum)+".png", cue_raw)
+        cv.imwrite("det2"+str(framenum)+".png", render)
         cv.imwrite("ref"+str(framenum)+".png", ref)
     elif key==ord('a'):
         threshold_value = threshold_value -1
