@@ -56,9 +56,13 @@ def mouse_callback(event, x, y, flags, param):
 cv.setMouseCallback(window_name, mouse_callback)
 
 # drawing the mask
+print("argv {len(sys.argv)}")
 
-if len(sys.argv) >= 8:
-    mask== cv.imread(sys.argv[7], cv.IMREAD_GRAYSCALE)
+if len(sys.argv) > 7:
+    mask= cv.imread(sys.argv[7], cv.IMREAD_GRAYSCALE)
+    print(f"loaded mask {sys.argv[7]}")
+    # cv.imshow("mask", mask)
+    # key = cv.waitKey(30000) & 0xff
 else:
     while (key != ord('s')):
         # draw over mask_col with the dots
@@ -78,9 +82,9 @@ else:
             break
 
 #print('time,count,heatmap_#min,heatmap_min,detection_cx,detection_cy,heatmap_cx,heatmap_cy,threshold')
-# vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264')
-# vid_heat = ffmpegcv.VideoWriter(sys.argv[5],'h264')
-# vid_thre = ffmpegcv.VideoWriter(sys.argv[6],'h264')
+vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264')
+vid_heat = ffmpegcv.VideoWriter(sys.argv[5],'h264')
+vid_thre = ffmpegcv.VideoWriter(sys.argv[6],'h264')
 
 # --- main routine
 framenum = startframe
@@ -171,10 +175,12 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     framenum= framenum+1
     
+    # cv.imshow("mask", mask)
     # cv.imshow("ref", ref)
     # cv.imshow("cue", cue)
     # cv.imshow("deteksi", render)
     # cv.imshow("heatmap", heatmap_render)
+    # cv.imshow("mask", mask)
     # key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
