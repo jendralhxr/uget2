@@ -56,30 +56,31 @@ def mouse_callback(event, x, y, flags, param):
 cv.setMouseCallback(window_name, mouse_callback)
 
 # drawing the mask
-while (key != ord('s')):
-    # draw over mask_col with the dots
-    cv.imshow(window_name, cv.bitwise_and(current_col, mask_col))
-    key = cv.waitKey(1) & 0xff
-    if key==27: # bail out
-        quit()
-    elif key==ord('c'): # clear masks
-        mask_points=[]
-        mask_col = np.full([height, width, 3], (255,255,255), dtype=np.uint8)
-        mask = np.full([height, width], 255, dtype=np.uint8)
-    elif key==ord('s'): # start analysis
-        cv.imwrite("mask.png", mask)
-        cv.setMouseCallback(window_name, lambda *args : None)
-        cv.destroyAllWindows()    
-        key=ord('-') # unlikely to press this 
-        vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264')
-        vid_heat = ffmpegcv.VideoWriter(sys.argv[5],'h264')
-        vid_thre = ffmpegcv.VideoWriter(sys.argv[6],'h264')
-        break
 
 if len(sys.argv) >= 8:
     mask== cv.imread(sys.argv[7], cv.IMREAD_GRAYSCALE)
+else:
+    while (key != ord('s')):
+        # draw over mask_col with the dots
+        cv.imshow(window_name, cv.bitwise_and(current_col, mask_col))
+        key = cv.waitKey(1) & 0xff
+        if key==27: # bail out
+            quit()
+        elif key==ord('c'): # clear masks
+            mask_points=[]
+            mask_col = np.full([height, width, 3], (255,255,255), dtype=np.uint8)
+            mask = np.full([height, width], 255, dtype=np.uint8)
+        elif key==ord('s'): # start analysis
+            cv.imwrite("mask.png", mask)
+            cv.setMouseCallback(window_name, lambda *args : None)
+            cv.destroyAllWindows()    
+            key=ord('-') # unlikely to press this 
+            break
 
 #print('time,count,heatmap_#min,heatmap_min,detection_cx,detection_cy,heatmap_cx,heatmap_cy,threshold')
+# vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264')
+# vid_heat = ffmpegcv.VideoWriter(sys.argv[5],'h264')
+# vid_thre = ffmpegcv.VideoWriter(sys.argv[6],'h264')
 
 # --- main routine
 framenum = startframe
