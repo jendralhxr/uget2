@@ -96,12 +96,14 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     ref = np.maximum(ref, current)
     
     # uget2 detection: background substraction and thresholding
-    cue = cv.absdiff(current, ref)
-    cue = cv.bitwise_and(cue, mask)
-    cue_nonzero = cue[cue > 0]
+    diff = cv.absdiff(current, ref)
+    cue = cv.bitwise_and(diff, mask)
+    cue_nonzero = cue[cue > 0] 
+    #cue = cv.bitwise_and(curernt, mask)
+    #cue = cv.bitwise_and(cue, mask)
     # lets try different thresholding techniques
-    threshold_value, zz = cv.threshold(cue_nonzero, 0, 250, cv.THRESH_TRIANGLE)
-    ret, cue_raw= cv.threshold(cue,threshold_value,250,cv.THRESH_BINARY)
+    threshold_value, _= cv.threshold(cue_nonzero, 0, 255, cv.THRESH_TRIANGLE)
+    ret, cue_raw= cv.threshold(cue, threshold_value, 250, cv.THRESH_BINARY)
     #cue_mean = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY,11,2)
     #cue_gauss = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY,11,2)
     
