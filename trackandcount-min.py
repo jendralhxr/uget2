@@ -160,33 +160,33 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     )
     
     # Throttle GUI updates to eliminate X11/Win32 rendering bottlenecks
-    if framenum % UI_REFRESH_INTERVAL == 0:
-        cv.imshow("ref", ref)
-        cv.imshow("cue", cue)
-        cv.imshow("deteksi", render)
-        cv.imshow("heatmap", heatmap_render)
-        key = cv.waitKey(1) & 0xFF
+    # if framenum % UI_REFRESH_INTERVAL == 0:
+    #     cv.imshow("ref", ref)
+    #     cv.imshow("cue", cue)
+    #     cv.imshow("deteksi", render)
+    #     cv.imshow("heatmap", heatmap_render)
+    #     key = cv.waitKey(1) & 0xFF
         
-        if key == 27:
-            break
-        elif key == ord('s'):
-            cv.imwrite(f"cue{framenum}.png", cue)
-            cv.imwrite(f"det{framenum}.png", cue_raw)
-            cv.imwrite(f"ref{framenum}.png", ref)
-        elif key == ord('a'):
-            threshold_value -= 1
-        elif key == ord('d'):
-            threshold_value += 1
-        elif key == ord('r'):
-            vid_cue.release()
-            vid_heat.release()
-            vid_thre.release()
-            vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264', 60, (width, height))
-            vid_heat = ffmpegcv.VideoWriter(sys.argv[5], 'h264', 60, (width, height))
-            vid_thre = ffmpegcv.VideoWriter(sys.argv[6], 'h264', 60, (width, height))
-            framenum = 0
-            cap.set(cv.CAP_PROP_POS_FRAMES, 0.0)
-            continue
+    #     if key == 27:
+    #         break
+    #     elif key == ord('s'):
+    #         cv.imwrite(f"cue{framenum}.png", cue)
+    #         cv.imwrite(f"det{framenum}.png", cue_raw)
+    #         cv.imwrite(f"ref{framenum}.png", ref)
+    #     elif key == ord('a'):
+    #         threshold_value -= 1
+    #     elif key == ord('d'):
+    #         threshold_value += 1
+    #     elif key == ord('r'):
+    #         vid_cue.release()
+    #         vid_heat.release()
+    #         vid_thre.release()
+    #         vid_cue = ffmpegcv.VideoWriter(sys.argv[4], 'h264', 60, (width, height))
+    #         vid_heat = ffmpegcv.VideoWriter(sys.argv[5], 'h264', 60, (width, height))
+    #         vid_thre = ffmpegcv.VideoWriter(sys.argv[6], 'h264', 60, (width, height))
+    #         framenum = 0
+    #         cap.set(cv.CAP_PROP_POS_FRAMES, 0.0)
+    #         continue
 
     framenum += 1
 

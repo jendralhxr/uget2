@@ -64,7 +64,10 @@ while (key != ord('s')):
         quit()
     elif key==ord('c'): # clear masks
         mask_points=[]
+        mask_col = np.full([height, width, 3], (255,255,255), dtype=np.uint8)
+        mask = np.full([height, width], 255, dtype=np.uint8)
     elif key==ord('s'): # start analysis
+        cv.imwrite("mask.png", mask)
         cv.setMouseCallback(window_name, lambda *args : None)
         cv.destroyAllWindows()    
         key=ord('-') # unlikely to press this 
@@ -73,7 +76,11 @@ while (key != ord('s')):
         vid_thre = ffmpegcv.VideoWriter(sys.argv[6],'h264')
         break
 
-print('time,count,heatmap_min,heatmap_min,detection_cx,detection_cy,heatmap_cx,heatmap_cy,threshold')
+if len(sys.argv) >= 8:
+    mask== cv.imread("mask.png", cv.IMREAD_GRAYSCALE)
+
+
+#print('time,count,heatmap_#min,heatmap_min,detection_cx,detection_cy,heatmap_cx,heatmap_cy,threshold')
 
 # --- main routine
 framenum = startframe
@@ -86,11 +93,13 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     # uget2 detection: background substraction and thresholding
     cue = cv.absdiff(current, ref)
-    ret, cue_raw = cv.threshold(cue, 0, 250, cv.THRESH_TRIANGLE)
-    #ret, cue_raw= cv.threshold(cue,threshold_value,250,cv.THRESH_BINARY)
+    cue = cv.bitwise_and(cue, mask)
+    cue_nonzero = cue[cue > 0]
+    # lets try different thresholding techniques
+    threshold_value, zz = cv.threshold(cue_nonzero, 0, 250, cv.THRESH_TRIANGLE)
+    ret, cue_raw= cv.threshold(cue,threshold_value,250,cv.THRESH_BINARY)
     #cue_mean = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY,11,2)
     #cue_gauss = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY,11,2)
-    cue_raw = cv.bitwise_and(cue_raw, mask)
     
     # uget2 counting with countours
     contours, hierarchy = cv.findContours(cue_raw, cv.RETR_LIST, cv.CHAIN_APPROX_NONE)
@@ -158,23 +167,23 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     #     tempcount = np.zeros(60, dtype=np.uint)
     # else:
     # print(f'{framenum/60:.3f},{len(contours)},{np.min(heatmap):.2f},{np.max(heatmap):.2f},{cmx},{cmy},{hmx},{hmy},{ret:.0f}')
-    print(f'{framenum/60:.3f},{len(contour_sizes)},{contour_avg_size:.2f},{contour_stdev:.2f},{contour_median:.2f},{contour_crop:.2f},{contour_total_area:.0f},{contour_min_size:.0f},{contour_max_size:.0f},{cmx},{cmy},{hmx},{hmy},{ret:.0f}')
+    print(f'{framenum/60:.3f},{len(contours)},{len(contour_sizes)},{contour_avg_size:.2f},{contour_stdev:.2f},{contour_median:.2f},{contour_crop:.2f},{contour_total_area:.0f},{contour_min_size:.0f},{contour_max_size:.0f},{cmx},{cmy},{hmx},{hmy},{threshold_value:.0f}')
     
     framenum= framenum+1
     
-    # cv.imshow("ref", ref)
-    # cv.imshow("cue", cue)
-    # cv.imshow("deteksi", render)
-    # cv.imshow("heatmap", heatmap_render)
-    # key = cv.waitKey(1) & 0xff
+    cv.imshow("ref", ref)
+    cv.imshow("cue", cue)
+    cv.imshow("deteksi", render)
+    cv.imshow("heatmap", heatmap_render)
+    key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
     #vid_heat.write(heatmap_render)
     #thre = cv.cvtColor(cue_raw, cv.COLOR_GRAY2BGR)
     #vid_thre.write(thre)
     
-    if framenum==1 or framenum%180==0:
-        cv.imwrite("ref"+str(framenum)+".png", ref)
+    # if framenum==1 or framenum%180==0:
+    #     cv.imwrite("ref"+str(framenum)+".png", ref)
         
     # print(framenum)
     if key==27:
