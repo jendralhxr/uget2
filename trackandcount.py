@@ -77,8 +77,7 @@ while (key != ord('s')):
         break
 
 if len(sys.argv) >= 8:
-    mask== cv.imread("mask.png", cv.IMREAD_GRAYSCALE)
-
+    mask== cv.imread(sys.argv[7], cv.IMREAD_GRAYSCALE)
 
 #print('time,count,heatmap_#min,heatmap_min,detection_cx,detection_cy,heatmap_cx,heatmap_cy,threshold')
 
@@ -171,11 +170,11 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     framenum= framenum+1
     
-    cv.imshow("ref", ref)
-    cv.imshow("cue", cue)
-    cv.imshow("deteksi", render)
-    cv.imshow("heatmap", heatmap_render)
-    key = cv.waitKey(1) & 0xff
+    # cv.imshow("ref", ref)
+    # cv.imshow("cue", cue)
+    # cv.imshow("deteksi", render)
+    # cv.imshow("heatmap", heatmap_render)
+    # key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
     #vid_heat.write(heatmap_render)
