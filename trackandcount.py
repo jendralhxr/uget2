@@ -105,8 +105,8 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     #ret, cue_raw= cv.threshold(cue, threshold_value, 250, cv.THRESH_BINARY)
     
     # this set is global treshold, mask later
-    threshold_value, cue_raw = cv.threshold(cue, 0, 250, cv.THRESH_TRIANGLE)
-    cue = cv.bitwise_and(cue_raw, mask)
+    threshold_value, cue_temp = cv.threshold(cue, 0, 250, cv.THRESH_TRIANGLE)
+    cue_raw = cv.bitwise_and(cue_temp, mask)
     
     # lets try different thresholding techniques
     #cue_mean = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY,11,2)
