@@ -98,12 +98,17 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     # uget2 detection: background substraction and thresholding
     diff = cv.absdiff(current, ref)
     cue = cv.bitwise_and(diff, mask)
-    cue_nonzero = cue[cue > 0] 
-    #cue = cv.bitwise_and(curernt, mask)
-    #cue = cv.bitwise_and(cue, mask)
+    
+    # this set 'is mask to zero'
+    #cue_nonzero = cue[cue > 0] 
+    #threshold_value, _= cv.threshold(cue_nonzero, 0, 255, cv.THRESH_TRIANGLE)
+    #ret, cue_raw= cv.threshold(cue, threshold_value, 250, cv.THRESH_BINARY)
+    
+    # this set is global treshold, mask later
+    threshold_value, cue_raw = cv.threshold(cue, 0, 250, cv.THRESH_TRIANGLE)
+    cue = cv.bitwise_and(cue_raw, mask)
+    
     # lets try different thresholding techniques
-    threshold_value, _= cv.threshold(cue_nonzero, 0, 255, cv.THRESH_TRIANGLE)
-    ret, cue_raw= cv.threshold(cue, threshold_value, 250, cv.THRESH_BINARY)
     #cue_mean = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY,11,2)
     #cue_gauss = cv.adaptiveThreshold(cue,250,cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY,11,2)
     
@@ -177,13 +182,13 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     framenum= framenum+1
     
-    # cv.imshow("mask", mask)
-    # cv.imshow("ref", ref)
-    # cv.imshow("cue", cue)
-    # cv.imshow("deteksi", render)
-    # cv.imshow("heatmap", heatmap_render)
-    # cv.imshow("mask", mask)
-    # key = cv.waitKey(1) & 0xff
+    cv.imshow("mask", mask)
+    cv.imshow("ref", ref)
+    cv.imshow("cue", cue)
+    cv.imshow("deteksi", render)
+    cv.imshow("heatmap", heatmap_render)
+    cv.imshow("mask", mask)
+    key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
     #vid_heat.write(heatmap_render)
