@@ -1,4 +1,4 @@
-# python -u trackandcount.py input.mp4 0 24000000000000 cue.mp4 heatmap.mp4 thre.mp4
+# python -u trackandcount.py input.mp4 0 24000000000000 cue.mp4 heatmap.mp4 thre.mp4 [mask.png]
 
 import numpy as np
 import cv2 as cv
@@ -182,13 +182,13 @@ while (framenum < lastframe) and (framenum < frame_length - 1):
     
     framenum= framenum+1
     
-    cv.imshow("mask", mask)
-    cv.imshow("ref", ref)
-    cv.imshow("cue", cue)
-    cv.imshow("deteksi", render)
-    cv.imshow("heatmap", heatmap_render)
-    cv.imshow("mask", mask)
-    key = cv.waitKey(1) & 0xff
+    #cv.imshow("mask", mask)
+    #cv.imshow("ref", ref)
+    #cv.imshow("cue", cue)
+    #cv.imshow("deteksi", render)
+    #cv.imshow("heatmap", heatmap_render)
+    #cv.imshow("mask", mask)
+    #key = cv.waitKey(1) & 0xff
     
     #vid_cue.write(render)
     #vid_heat.write(heatmap_render)
